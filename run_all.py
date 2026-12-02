@@ -1,0 +1,22 @@
+"""
+Reproduce the whole project from the raw data:
+  1. shared data preparation          (src/prepare_data.py)
+  2. data-gap sensitivity analysis    (analysis/sensitivity_intl_gross.py, needed by Round 7)
+  3. all 10 rounds, in order          (rounds/round_XX_*/round_XX_*.py)
+  4. code metrics and final scoring   (analysis/code_metrics.py, analysis/score_rounds.py)
+
+Run:  uv run python run_all.py
+"""
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+steps = [ROOT / "src" / "prepare_data.py", ROOT / "analysis" / "sensitivity_intl_gross.py",
+         *sorted((ROOT / "rounds").glob("round_*/round_*.py")),
+         ROOT / "analysis" / "code_metrics.py", ROOT / "analysis" / "score_rounds.py"]
+for step in steps:
+    print(f"-> {step.relative_to(ROOT)}", flush=True)
+    subprocess.run([sys.executable, str(step)], check=True, cwd=ROOT,
+                   stdout=subprocess.DEVNULL)
+print("Done. Images are in rounds/, tables and write-up in results/.")

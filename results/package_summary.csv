@@ -1,0 +1,6 @@
+package,rounds,avg_weighted,avg_code_lines,avg_business,avg_clarity,avg_craft,avg_creativity,avg_code
+altair,"4, 7",7.98,58.5,8.5,8.5,8.5,6.0,7.0
+matplotlib,"1, 10",7.98,54.5,8.5,8.5,8.0,6.0,8.0
+plotly express,"2, 9",7.88,56.0,9.0,8.0,7.5,6.5,7.0
+plotnine,"5, 6",7.62,63.5,8.0,7.0,7.5,8.5,7.0
+seaborn,"3, 8",7.28,61.0,8.0,7.0,7.0,7.5,6.0
