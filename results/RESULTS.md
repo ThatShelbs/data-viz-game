@@ -9,7 +9,7 @@
 
 | Role in the slate | Genre | Why (round that shows it) |
 |---|---|---|
-| **Core investment** | **Adventure** | Best pooled return (−5% theatrical ROI) on the most capital. #1 or #2 on all seven return, risk and reception measures (R8). The only genre where bigger budgets raise the odds of profit (R5), and the one closest to break-even per budget dollar (R10). |
+| **Core investment** | **Adventure** | Best pooled return (−5% theatrical ROI) on the most capital. #1 or #2 on all seven return, risk and reception measures (R8). One of only two genres, with Action, where bigger budgets raise the odds of profit (R5), and the one closest to break-even per budget dollar (R10). |
 | **High-yield satellites, kept cheap** | **Horror, Romantic Comedy** | Best odds of profit (38% and 29%, R1) and the fattest right tails (R3). Sub-$15M Horror returned +77% and sub-$15M Romantic Comedy +31% (R9), but Horror's odds halve from $10M to $100M budgets (R5). Fund them, but keep them small. |
 | **Selective only** | **Action** | 23% of all capital, −27% pooled ROI. Upside is capped: even its top-decile film returns only +32% (R3). It works only with strong reception (41% hit rate at IMDb 7+, R4). |
 | **Reduce** | **Comedy, Thriller/Suspense, Drama** | Drama has the best reviews but the worst economics (−40% pooled, R8). Together with Action and Comedy, these genres absorbed 63% of capital and produced 81% of the $33B theatrical loss (R9). |
@@ -127,59 +127,93 @@ Chart-type record (no repeats): [`chart_type_log.md`](chart_type_log.md)
 
 ## 4. Final evaluation
 
-Each criterion is scored 1–10 and weighted: business relevance and insight 30%, clarity 25%, craft 20%, creativity 15%, code simplicity and reproducibility 10%. Computation: [`analysis/score_rounds.py`](../analysis/score_rounds.py) → [`scores.csv`](scores.csv).
+### Why the scoring was revised
+The first evaluation (v1, kept in [`scoring_v1_holistic/`](scoring_v1_holistic/)) gave each round one holistic 1–10 score per criterion. It ended in a tie, R10 and R4 at 8.30, settled only by a tie-break rule. Holistic scores also had two weaknesses:
+- they clustered between 7 and 9, so small judgement calls decided the ranking;
+- they were assigned after all ten rounds were finished, so later, more familiar rounds could be favoured.
 
-| Rank | Round | Package | Chart type | Biz | Clar | Craft | Creat | Code | **Weighted** |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | 10 | Matplotlib | Small-multiple waterfalls | 9 | 9 | 8 | 7 | 7 | **8.30** |
-| 2 | 4 | Altair | Annotated heatmap | 9 | 9 | 9 | 5 | 8 | **8.30** |
-| 3 | 2 | Plotly Express | Log-log scatter, illusion zone | 9 | 8 | 8 | 7 | 6 | **7.95** |
-| 4 | 9 | Plotly Express | Capital treemap | 9 | 8 | 7 | 6 | 8 | **7.80** |
-| 5 | 6 | Plotnine | Cumulative "whale" curves | 8 | 7 | 8 | 9 | 7 | **7.80** |
-| 6 | 8 | Seaborn | Parallel coordinates | 9 | 7 | 7 | 8 | 6 | **7.65** |
-| 7 | 7 | Altair | Robustness slopegraph | 8 | 8 | 8 | 7 | 6 | **7.65** |
-| 8 | 1 | Matplotlib | Risk-return bubble map | 8 | 8 | 8 | 5 | 9 | **7.65** |
-| 9 | 5 | Plotnine | Logistic small multiples | 8 | 7 | 7 | 8 | 7 | **7.45** |
-| 10 | 3 | Seaborn | Ridgeline + stat table | 7 | 7 | 7 | 7 | 6 | **6.90** |
+v2 replaces them with a checklist that can be audited item by item. Computation: [`analysis/score_rounds_v2.py`](../analysis/score_rounds_v2.py) → [`scoring_v2_checklist/`](scoring_v2_checklist/).
 
-Ties are broken by business relevance, then clarity, then creativity.
+### Method
+1. **17 checklist items** across business (5), clarity (5), craft (4) and creativity (3). Each is scored 0, 1 or 2 against written anchors, with a one-line evidence note per round ([`rubric.csv`](scoring_v2_checklist/rubric.csv), [`item_scores.csv`](scoring_v2_checklist/item_scores.csv)). Criterion score = share of available points × 10.
+2. **Objective code score:** 10 − 5 × the mean of min-max-scaled code lines and characters. No judgement is involved.
+3. **Competition weights** (business 30%, clarity 25%, craft 20%, creativity 15%, code 10%) give the weighted score.
+4. **Robustness simulation:** 20,000 draws, each perturbing the weights (Dirichlet centred on the competition weights) and nudging every checklist item up or down one point with 10% probability. This gives each round a win probability (p_win) and a 90% rank range. Seed 42, so results reproduce exactly.
+5. **Pre-declared winner rule:** highest weighted score wins. Only if the top two are within 0.01 points does the higher win probability decide. The rule was not needed.
 
-### Critique of each round
-- **R10 (1st):** The most direct answer to the brief's hardest requirement. Every step is labelled and readers need no statistical training. The weaknesses are repetition: seven panels carry about 40 small numbers, and the deduction bars all share one grey, so US and international cuts are told apart by position alone.
-- **R4 (2nd, tied on score):** The cleanest and most actionable chart. Sample sizes are shown and thin cells flagged. It loses on creativity because it is a textbook heatmap. It also invites a causal reading ("make better films") that the data cannot support, since ratings are an outcome.
-- **R2:** A strong single number (40%) and a memorable "illusion zone". But 1,968 dots across seven panels is dense, and the code needed workarounds to empty the eighth panel.
-- **R9:** The right question for a capital allocator, with dollar-denominated framing. Treemap areas are hard to compare precisely, and the two most important boxes are so small they needed external callouts. Small-cell text is unreadable.
-- **R6:** The most original idea in the competition, and it reconciles R1's endpoints with R3's tails. It requires careful reading, and the labels for Action, Comedy and Thriller crowd together.
-- **R8:** The best synthesis of all three dimensions of the brief. However, min-max scaling exaggerates small gaps (Romantic Comedy's and Adventure's 90th-percentile ROI differ by 0.1 points), the faded lines are hard to trace, and the right-edge labels drift from their points. Seaborn adds little over raw Matplotlib here.
-- **R7:** Valuable analytical rigor that few studios would ask for but should. As a visual it is a standard slopegraph, and it depends on an extra analysis file.
-- **R1:** A clear, efficient opening chart with the leanest code (48 lines). Its form is a conventional bubble chart, and bubble-area comparisons are imprecise.
-- **R5:** Statistically the most rigorous chart (CIs, significance), but the seven narrow panels and grey ghost lines demand statistical literacy, and the wide confidence bands for small genres dilute the message.
-- **R3 (last):** Ridgelines look attractive but answer the question less directly. The log cost-recovery scale is unintuitive for executives, values clipped at −97% create an artificial bump at the left edge, and the median markers sit at the baseline instead of on the curve.
+### Scores
+| Rank | Round | Package | Chart type | Biz | Clar | Craft | Creat | Code | **Weighted** | p_win | 90% rank range |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **1** | **4** | **Altair** | **Annotated heatmap** | 7.0 | 9.0 | 10.0 | 1.7 | 9.6 | **7.56** | **23%** | 1–7 |
+| 2 | 5 | Plotnine | Logistic small multiples | 7.0 | 7.0 | 7.5 | 10.0 | 6.8 | **7.53** | 19% | 1–8 |
+| 3 | 1 | Matplotlib | Risk-return bubble map | 5.0 | 10.0 | 10.0 | 3.3 | 10.0 | **7.50** | 20% | 1–8 |
+| 4 | 2 | Plotly Express | Log-log scatter, illusion zone | 7.0 | 7.0 | 10.0 | 6.7 | 6.3 | **7.48** | 15% | 1–8 |
+| 5 | 6 | Plotnine | Cumulative "whale" curves | 4.0 | 8.0 | 10.0 | 10.0 | 6.1 | **7.32** | 8% | 1–8 |
+| 6 | 7 | Altair | Robustness slopegraph | 6.0 | 9.0 | 8.8 | 6.7 | 5.0 | **7.30** | 7% | 1–8 |
+| 7 | 10 | Matplotlib | Small-multiple waterfalls | 6.0 | 9.0 | 8.8 | 5.0 | 7.4 | **7.29** | 7% | 1–8 |
+| 8 | 9 | Plotly Express | Capital treemap | 5.0 | 8.0 | 8.8 | 5.0 | 8.9 | **6.89** | 1% | 3–9 |
+| 9 | 3 | Seaborn | Ridgeline + stat table | 5.0 | 6.0 | 7.5 | 5.0 | 8.4 | **6.09** | 0% | 7–10 |
+| 10 | 8 | Seaborn | Parallel coordinates | 5.0 | 5.0 | 7.5 | 6.7 | 6.0 | **5.85** | 0% | 8–10 |
+
+### Winner: Round 4, Altair annotated heatmap (7.56)
+R4 is first on all three measures: weighted score, win probability and mean simulated rank (3.4). No tie-break was used. It wins on execution rather than ambition:
+- a perfect craft score;
+- near-perfect clarity, with sample sizes printed in every cell and thin cells flagged;
+- the second-leanest code (49 lines);
+- a direct, quantified answer: hit rate rises from 13% to 39% across IMDb bands.
+
+Its weakness is creativity (1.7/10): it is a textbook heatmap, and it invites a causal reading ("make better films") that the data cannot support.
+
+**Be clear about the confidence.** R4, R5, R1 and R2 sit within 0.08 points of each other, and R4 wins only 23% of simulated scorings. It is the single best-supported winner, not a dominant one. The bottom of the table is far more certain: the two Seaborn rounds never win, and R3 and R8 are reliably last.
+
+### Sensitivity: does the winner depend on the weights?
+| Scenario | Winner | Runner-up |
+|---|---|---|
+| Competition weights | **R4** (7.56) | R5 |
+| Equal weights (20% each) | R5 (7.67) | R1 |
+| Without business | R6 (8.74) | R1 |
+| Without clarity | R5 (7.71) | R2 |
+| Without craft | R5 (7.54) | R4 |
+| Without creativity | **R4** (8.61) | R1 |
+| Without code | R2 (7.61) | R5 |
+
+R4 wins under the brief's own weights and when creativity is removed. Its closest challenger, R5 (Plotnine logistic curves), wins more alternative scenarios because it pairs top creativity with solid business value. A reader who values novelty more than the brief does should read R5 as a co-favourite.
+
+### Bias audit
+| Check | Value |
+|---|---|
+| Spearman correlation, round number vs v1 score | +0.26 |
+| Spearman correlation, round number vs v2 score | −0.53 |
+| Mean v2 score, rounds 1–5 | 7.24 |
+| Mean v2 score, rounds 6–10 | 6.93 |
+| Spearman correlation, v1 rank vs v2 rank | +0.12 |
+
+- **v1 showed a mild recency bias.** Later rounds scored higher, and the v1 winner was the final round.
+- **v2 removes it, and the sign flips.** Under v2, earlier rounds score higher. That is not a reverse bias built into the checklist. Later rounds attempted harder forms (parallel coordinates, treemap) and longer code, which the objective items penalise.
+- **The two methods barely agree** (rank correlation 0.12). Holistic scoring was largely a judgement of ambition; the checklist rewards what each chart demonstrably does.
+- **Residual bias remains.** One author built and scored every round, so every item score is still a judgement. The anchors, evidence notes and robustness simulation make that judgement visible and testable, but they do not remove it. A blind second reviewer scoring [`item_scores.csv`](scoring_v2_checklist/item_scores.csv) independently is the recommended next check.
 
 ### Package comparison
-| Package | Rounds | Avg weighted | Avg code lines | Strength | Weakness |
-|---|---|---|---|---|---|
-| **Altair** | 4, 7 | **7.98** | 58.5 | Declarative layering; cleanest typography | Labels need manual spreading; titles and footers are awkward |
-| **Matplotlib** | 1, 10 | **7.98** | 54.5 | Total control at the lowest line count | Every label placement is manual |
-| Plotly Express | 2, 9 | 7.88 | 56.0 | Interactive HTML for free; fast facets and treemaps | `$` triggers LaTeX; empty facets and title layout needed workarounds |
-| Plotnine | 5, 6 | 7.62 | 63.5 | Grammar of graphics makes the creative forms easy | Lower clarity scores; mathtext `$` issue; verbose themes |
-| Seaborn | 3, 8 | 7.28 | 61.0 | Fast statistical layers (KDE) | Both rounds fell back on Matplotlib internals; lowest code score |
+| Package | Rounds | Avg weighted | Best rank | Avg code lines | Strength | Weakness |
+|---|---|---|---|---|---|---|
+| **Altair** | 4, 7 | **7.43** | 1 | 58.5 | Declarative layering; cleanest typography | Labels need manual spreading; titles and footers are awkward |
+| Plotnine | 5, 6 | 7.42 | 2 | 63.5 | Grammar of graphics makes the creative forms easy | Verbose themes; mathtext `$` issue |
+| Matplotlib | 1, 10 | 7.40 | 3 | 54.5 | Total control at the lowest line count | Every label placement is manual |
+| Plotly Express | 2, 9 | 7.19 | 4 | 56.0 | Interactive HTML for free; fast facets and treemaps | `$` triggers LaTeX; empty facets and title layout needed workarounds |
+| Seaborn | 3, 8 | 5.97 | 9 | 61.0 | Fast statistical layers (KDE) | Both rounds fell back on Matplotlib internals |
 
-Altair and Matplotlib tie (7.975 each before rounding). The spread between packages (0.7 points) is smaller than the spread within packages (Seaborn alone ranges 6.90–7.65). **The chart chosen mattered more than the library.**
+The top four packages are within 0.25 points of each other; Seaborn is the only clear outlier. **The chart chosen mattered more than the library.**
 
 ### Awards
-- **Overall winner:** Round 10, Matplotlib small-multiple waterfalls (8.30). It wins the tie with R4 on creativity.
-- **Most creative:** Round 6, Plotnine cumulative-profit "whale" curves (creativity 9).
-- **Most efficient implementation:** Round 4, Altair heatmap: 1.69 weighted points per 10 code lines (49 lines, 3,365 characters). Round 1 has the fewest lines (48) but scores lower.
+- **Overall winner:** Round 4, Altair annotated heatmap (7.56, 23% win probability, first on every ranking measure).
+- **Most creative:** Round 5, Plotnine logistic small multiples (creativity 10). It ties R6 on creativity and wins on weighted score (7.53 vs 7.32).
+- **Most efficient implementation:** Round 1, Matplotlib bubble map: 1.56 weighted points per 10 code lines (48 lines, 3,221 characters). R4 is a close second at 1.54.
 
 ### Did successive rounds improve?
-| | Biz | Clarity | Craft | Creativity | Code | **Weighted** | Code lines |
-|---|---|---|---|---|---|---|---|
-| Rounds 1–5 | 8.2 | 7.8 | 7.8 | 6.4 | 7.2 | **7.65** | 55.2 |
-| Rounds 6–10 | 8.6 | 7.8 | 7.6 | 7.4 | 6.8 | **7.84** | 62.2 |
+**No, not by the v2 measure.** Rounds 1–5 average 7.24 and rounds 6–10 average 6.93. The charts showed diminishing returns: later rounds chose more ambitious forms that were harder to read and needed more code.
 
-**Modest improvement, with diminishing returns.** The later half gained on business relevance (+0.4) and creativity (+1.0), because each round built on what the earlier ones had established and moved toward synthesis (R8) and decisions (R9, R10). Clarity was flat, and craft and code simplicity slipped: later scripts are 13% longer, and the more ambitious forms (parallel coordinates, treemap) carried more readability problems. The progression was not monotonic. The second-best chart came in Round 4, and Rounds 7–8 scored below Round 2.
+The analysis showed rising returns. The most valuable late contributions were decisions rather than visuals:
+- catching the 26% international-gross data gap in R7 and proving the ranking survives it;
+- rejecting an unrealistic capital-reallocation scenario before R10.
 
-The biggest late gains came from **analytical decisions rather than visual polish**:
-- catching the data gap in R7;
-- rejecting an unrealistic reallocation scenario before R10.
+v1 scored that analytical progress as chart quality, which is the main reason it favoured late rounds.

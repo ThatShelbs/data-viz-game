@@ -1,0 +1,171 @@
+round,item,criterion,question,score,evidence
+1,B1,business,"Covers the brief's three dimensions (return, risk, reception)",2,meets the 2-point anchor
+1,B2,business,Separates gross revenue-to-budget ratio from actual profit,0,profit-based ROI only; never contrasts it with the gross ratio
+1,B3,business,Points to a concrete production or capital decision,1,"shows which genres are near break-even, not what to fund"
+1,B4,business,Headline finding is quantified in title or subtitle,1,title is qualitative; numbers only in labels
+1,B5,business,"Shows analytical rigor (sample size, uncertainty, robustness)",1,"n shown, no uncertainty"
+1,C1,clarity,Readable by an executive without statistical training,2,meets the 2-point anchor
+1,C2,clarity,Direct labelling; no legend lookup needed,2,meets the 2-point anchor
+1,C3,clarity,Key comparison uses an accurate encoding (Cleveland-McGill),2,meets the 2-point anchor
+1,C4,clarity,"Free of overlap, occlusion and clutter",2,meets the 2-point anchor
+1,C5,clarity,Title states the takeaway,2,meets the 2-point anchor
+1,K1,craft,"Consistent house style (Viridis, typography, genre colours)",2,meets the 2-point anchor
+1,K2,craft,"No rendering defects (clipping, artefacts, unreadable text)",2,meets the 2-point anchor
+1,K3,craft,"Minimal non-data ink (grid, axes, borders)",2,meets the 2-point anchor
+1,K4,craft,Annotations placed precisely and add meaning,2,meets the 2-point anchor
+1,R1,creativity,Rarity of chart form for a business audience,0,bubble scatter
+1,R2,creativity,Novel analytical framing (new metric or lens),1,"pooled ROI vs loss probability, modest twist"
+1,R3,creativity,Reveals a non-obvious pattern,1,'all genres lose theatrically' is expected industry economics
+2,B1,business,"Covers the brief's three dimensions (return, risk, reception)",1,return outcome only; no reception
+2,B2,business,Separates gross revenue-to-budget ratio from actual profit,2,meets the 2-point anchor
+2,B3,business,Points to a concrete production or capital decision,1,"warns against the ratio, no decision"
+2,B4,business,Headline finding is quantified in title or subtitle,2,meets the 2-point anchor
+2,B5,business,"Shows analytical rigor (sample size, uncertainty, robustness)",1,"every film shown, but no n or uncertainty per panel"
+2,C1,clarity,Readable by an executive without statistical training,1,log-log axes
+2,C2,clarity,Direct labelling; no legend lookup needed,1,outcome colours need the key panel
+2,C3,clarity,Key comparison uses an accurate encoding (Cleveland-McGill),2,meets the 2-point anchor
+2,C4,clarity,"Free of overlap, occlusion and clutter",1,"1,968 overplotted dots"
+2,C5,clarity,Title states the takeaway,2,meets the 2-point anchor
+2,K1,craft,"Consistent house style (Viridis, typography, genre colours)",2,meets the 2-point anchor
+2,K2,craft,"No rendering defects (clipping, artefacts, unreadable text)",2,meets the 2-point anchor
+2,K3,craft,"Minimal non-data ink (grid, axes, borders)",2,meets the 2-point anchor
+2,K4,craft,Annotations placed precisely and add meaning,2,meets the 2-point anchor
+2,R1,creativity,Rarity of chart form for a business audience,0,faceted scatter
+2,R2,creativity,Novel analytical framing (new metric or lens),2,meets the 2-point anchor
+2,R3,creativity,Reveals a non-obvious pattern,2,meets the 2-point anchor
+3,B1,business,"Covers the brief's three dimensions (return, risk, reception)",1,"return and risk, no reception"
+3,B2,business,Separates gross revenue-to-budget ratio from actual profit,0,absent
+3,B3,business,Points to a concrete production or capital decision,1,general ('cheap breakouts')
+3,B4,business,Headline finding is quantified in title or subtitle,2,meets the 2-point anchor
+3,B5,business,"Shows analytical rigor (sample size, uncertainty, robustness)",1,"distribution shown, no n"
+3,C1,clarity,Readable by an executive without statistical training,0,log cost-recovery density
+3,C2,clarity,Direct labelling; no legend lookup needed,2,meets the 2-point anchor
+3,C3,clarity,Key comparison uses an accurate encoding (Cleveland-McGill),1,densities compared by shape; values only in side table
+3,C4,clarity,"Free of overlap, occlusion and clutter",1,ridges overlap by design
+3,C5,clarity,Title states the takeaway,2,meets the 2-point anchor
+3,K1,craft,"Consistent house style (Viridis, typography, genre colours)",2,meets the 2-point anchor
+3,K2,craft,"No rendering defects (clipping, artefacts, unreadable text)",1,artificial bump from clipping at -97%
+3,K3,craft,"Minimal non-data ink (grid, axes, borders)",2,meets the 2-point anchor
+3,K4,craft,Annotations placed precisely and add meaning,1,"median markers sit on the baseline, off the curves"
+3,R1,creativity,Rarity of chart form for a business audience,1,ridgeline
+3,R2,creativity,Novel analytical framing (new metric or lens),1,log cost-recovery scale
+3,R3,creativity,Reveals a non-obvious pattern,1,capped Action upside
+4,B1,business,"Covers the brief's three dimensions (return, risk, reception)",2,meets the 2-point anchor
+4,B2,business,Separates gross revenue-to-budget ratio from actual profit,0,absent
+4,B3,business,Points to a concrete production or capital decision,1,"ratings are an outcome, not a controllable input"
+4,B4,business,Headline finding is quantified in title or subtitle,2,meets the 2-point anchor
+4,B5,business,"Shows analytical rigor (sample size, uncertainty, robustness)",2,meets the 2-point anchor
+4,C1,clarity,Readable by an executive without statistical training,2,meets the 2-point anchor
+4,C2,clarity,Direct labelling; no legend lookup needed,2,meets the 2-point anchor
+4,C3,clarity,Key comparison uses an accurate encoding (Cleveland-McGill),1,"colour, with printed values"
+4,C4,clarity,"Free of overlap, occlusion and clutter",2,meets the 2-point anchor
+4,C5,clarity,Title states the takeaway,2,meets the 2-point anchor
+4,K1,craft,"Consistent house style (Viridis, typography, genre colours)",2,meets the 2-point anchor
+4,K2,craft,"No rendering defects (clipping, artefacts, unreadable text)",2,meets the 2-point anchor
+4,K3,craft,"Minimal non-data ink (grid, axes, borders)",2,meets the 2-point anchor
+4,K4,craft,Annotations placed precisely and add meaning,2,meets the 2-point anchor
+4,R1,creativity,Rarity of chart form for a business audience,0,heatmap
+4,R2,creativity,Novel analytical framing (new metric or lens),0,standard banding
+4,R3,creativity,Reveals a non-obvious pattern,1,quality helps profit is expected; Horror floor is the surprise
+5,B1,business,"Covers the brief's three dimensions (return, risk, reception)",1,"return and risk vs budget, no reception"
+5,B2,business,Separates gross revenue-to-budget ratio from actual profit,0,absent
+5,B3,business,Points to a concrete production or capital decision,2,meets the 2-point anchor
+5,B4,business,Headline finding is quantified in title or subtitle,2,meets the 2-point anchor
+5,B5,business,"Shows analytical rigor (sample size, uncertainty, robustness)",2,meets the 2-point anchor
+5,C1,clarity,Readable by an executive without statistical training,0,"logistic fits, log x-axis, confidence bands"
+5,C2,clarity,Direct labelling; no legend lookup needed,2,meets the 2-point anchor
+5,C3,clarity,Key comparison uses an accurate encoding (Cleveland-McGill),2,meets the 2-point anchor
+5,C4,clarity,"Free of overlap, occlusion and clutter",1,grey ghost lines clutter panels
+5,C5,clarity,Title states the takeaway,2,meets the 2-point anchor
+5,K1,craft,"Consistent house style (Viridis, typography, genre colours)",2,meets the 2-point anchor
+5,K2,craft,"No rendering defects (clipping, artefacts, unreadable text)",1,seven narrow panels; label collides with ghost lines
+5,K3,craft,"Minimal non-data ink (grid, axes, borders)",2,meets the 2-point anchor
+5,K4,craft,Annotations placed precisely and add meaning,1,'all-film average' label crosses lines
+5,R1,creativity,Rarity of chart form for a business audience,2,meets the 2-point anchor
+5,R2,creativity,Novel analytical framing (new metric or lens),2,meets the 2-point anchor
+5,R3,creativity,Reveals a non-obvious pattern,2,meets the 2-point anchor
+6,B1,business,"Covers the brief's three dimensions (return, risk, reception)",1,"return and concentration, no reception"
+6,B2,business,Separates gross revenue-to-budget ratio from actual profit,0,absent
+6,B3,business,Points to a concrete production or capital decision,1,"'control flops' is strategic, not a funding decision"
+6,B4,business,Headline finding is quantified in title or subtitle,2,meets the 2-point anchor
+6,B5,business,"Shows analytical rigor (sample size, uncertainty, robustness)",0,no n or uncertainty
+6,C1,clarity,Readable by an executive without statistical training,1,unfamiliar construction needs reading
+6,C2,clarity,Direct labelling; no legend lookup needed,2,meets the 2-point anchor
+6,C3,clarity,Key comparison uses an accurate encoding (Cleveland-McGill),2,meets the 2-point anchor
+6,C4,clarity,"Free of overlap, occlusion and clutter",1,Action/Comedy/Thriller labels crowd
+6,C5,clarity,Title states the takeaway,2,meets the 2-point anchor
+6,K1,craft,"Consistent house style (Viridis, typography, genre colours)",2,meets the 2-point anchor
+6,K2,craft,"No rendering defects (clipping, artefacts, unreadable text)",2,meets the 2-point anchor
+6,K3,craft,"Minimal non-data ink (grid, axes, borders)",2,meets the 2-point anchor
+6,K4,craft,Annotations placed precisely and add meaning,2,meets the 2-point anchor
+6,R1,creativity,Rarity of chart form for a business audience,2,meets the 2-point anchor
+6,R2,creativity,Novel analytical framing (new metric or lens),2,meets the 2-point anchor
+6,R3,creativity,Reveals a non-obvious pattern,2,meets the 2-point anchor
+7,B1,business,"Covers the brief's three dimensions (return, risk, reception)",1,median ROI only
+7,B2,business,Separates gross revenue-to-budget ratio from actual profit,0,absent
+7,B3,business,Points to a concrete production or capital decision,1,"raises confidence, no new decision"
+7,B4,business,Headline finding is quantified in title or subtitle,2,meets the 2-point anchor
+7,B5,business,"Shows analytical rigor (sample size, uncertainty, robustness)",2,meets the 2-point anchor
+7,C1,clarity,Readable by an executive without statistical training,2,meets the 2-point anchor
+7,C2,clarity,Direct labelling; no legend lookup needed,2,meets the 2-point anchor
+7,C3,clarity,Key comparison uses an accurate encoding (Cleveland-McGill),2,meets the 2-point anchor
+7,C4,clarity,"Free of overlap, occlusion and clutter",1,right-hand labels tight
+7,C5,clarity,Title states the takeaway,2,meets the 2-point anchor
+7,K1,craft,"Consistent house style (Viridis, typography, genre colours)",2,meets the 2-point anchor
+7,K2,craft,"No rendering defects (clipping, artefacts, unreadable text)",1,callout text crosses a gridline
+7,K3,craft,"Minimal non-data ink (grid, axes, borders)",2,meets the 2-point anchor
+7,K4,craft,Annotations placed precisely and add meaning,2,meets the 2-point anchor
+7,R1,creativity,Rarity of chart form for a business audience,1,slopegraph
+7,R2,creativity,Novel analytical framing (new metric or lens),2,meets the 2-point anchor
+7,R3,creativity,Reveals a non-obvious pattern,1,"a stable ranking is reassuring, not surprising"
+8,B1,business,"Covers the brief's three dimensions (return, risk, reception)",2,meets the 2-point anchor
+8,B2,business,Separates gross revenue-to-budget ratio from actual profit,0,absent
+8,B3,business,Points to a concrete production or capital decision,2,meets the 2-point anchor
+8,B4,business,Headline finding is quantified in title or subtitle,1,title is qualitative
+8,B5,business,"Shows analytical rigor (sample size, uncertainty, robustness)",0,min-max scaling hides magnitudes
+8,C1,clarity,Readable by an executive without statistical training,0,parallel coordinates
+8,C2,clarity,Direct labelling; no legend lookup needed,1,right-edge labels drift from their points
+8,C3,clarity,Key comparison uses an accurate encoding (Cleveland-McGill),1,min-max scaling exaggerates tiny gaps
+8,C4,clarity,"Free of overlap, occlusion and clutter",1,faded lines hard to trace
+8,C5,clarity,Title states the takeaway,2,meets the 2-point anchor
+8,K1,craft,"Consistent house style (Viridis, typography, genre colours)",2,meets the 2-point anchor
+8,K2,craft,"No rendering defects (clipping, artefacts, unreadable text)",1,labels detached from line ends
+8,K3,craft,"Minimal non-data ink (grid, axes, borders)",2,meets the 2-point anchor
+8,K4,craft,Annotations placed precisely and add meaning,1,annotation overlaps lines
+8,R1,creativity,Rarity of chart form for a business audience,1,parallel coordinates
+8,R2,creativity,Novel analytical framing (new metric or lens),1,grouped return/risk/reception axes
+8,R3,creativity,Reveals a non-obvious pattern,2,meets the 2-point anchor
+9,B1,business,"Covers the brief's three dimensions (return, risk, reception)",1,"capital and return, no reception or risk"
+9,B2,business,Separates gross revenue-to-budget ratio from actual profit,0,absent
+9,B3,business,Points to a concrete production or capital decision,2,meets the 2-point anchor
+9,B4,business,Headline finding is quantified in title or subtitle,2,meets the 2-point anchor
+9,B5,business,"Shows analytical rigor (sample size, uncertainty, robustness)",0,n only on hover
+9,C1,clarity,Readable by an executive without statistical training,2,meets the 2-point anchor
+9,C2,clarity,Direct labelling; no legend lookup needed,2,meets the 2-point anchor
+9,C3,clarity,Key comparison uses an accurate encoding (Cleveland-McGill),1,"area and colour, with printed values"
+9,C4,clarity,"Free of overlap, occlusion and clutter",1,small cells unreadable
+9,C5,clarity,Title states the takeaway,2,meets the 2-point anchor
+9,K1,craft,"Consistent house style (Viridis, typography, genre colours)",2,meets the 2-point anchor
+9,K2,craft,"No rendering defects (clipping, artefacts, unreadable text)",1,tiny cell text; whitespace above plot
+9,K3,craft,"Minimal non-data ink (grid, axes, borders)",2,meets the 2-point anchor
+9,K4,craft,Annotations placed precisely and add meaning,2,meets the 2-point anchor
+9,R1,creativity,Rarity of chart form for a business audience,0,treemap
+9,R2,creativity,Novel analytical framing (new metric or lens),1,capital-weighted view is standard
+9,R3,creativity,Reveals a non-obvious pattern,2,meets the 2-point anchor
+10,B1,business,"Covers the brief's three dimensions (return, risk, reception)",1,return only
+10,B2,business,Separates gross revenue-to-budget ratio from actual profit,2,meets the 2-point anchor
+10,B3,business,Points to a concrete production or capital decision,1,"explains the break-even hurdle, not what to fund"
+10,B4,business,Headline finding is quantified in title or subtitle,2,meets the 2-point anchor
+10,B5,business,"Shows analytical rigor (sample size, uncertainty, robustness)",0,"pooled per-dollar figures, no n or spread"
+10,C1,clarity,Readable by an executive without statistical training,2,meets the 2-point anchor
+10,C2,clarity,Direct labelling; no legend lookup needed,2,meets the 2-point anchor
+10,C3,clarity,Key comparison uses an accurate encoding (Cleveland-McGill),2,meets the 2-point anchor
+10,C4,clarity,"Free of overlap, occlusion and clutter",1,about 40 small numbers
+10,C5,clarity,Title states the takeaway,2,meets the 2-point anchor
+10,K1,craft,"Consistent house style (Viridis, typography, genre colours)",2,meets the 2-point anchor
+10,K2,craft,"No rendering defects (clipping, artefacts, unreadable text)",2,meets the 2-point anchor
+10,K3,craft,"Minimal non-data ink (grid, axes, borders)",2,meets the 2-point anchor
+10,K4,craft,Annotations placed precisely and add meaning,1,all four deductions share one grey
+10,R1,creativity,Rarity of chart form for a business audience,0,waterfall
+10,R2,creativity,Novel analytical framing (new metric or lens),2,meets the 2-point anchor
+10,R3,creativity,Reveals a non-obvious pattern,1,exhibitor and marketing cuts are well known in the industry

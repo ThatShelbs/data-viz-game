@@ -48,12 +48,15 @@ rounds/
 analysis/
   sensitivity_intl_gross.py    robustness check for missing international gross
   code_metrics.py              line and character counts per round script
-  score_rounds.py              rubric weighting, ranking, package comparison
+  score_rounds_v2.py           official scoring: 17-item checklist, objective code score,
+                               robustness simulation, sensitivity and bias audit
+  score_rounds_v1.py           superseded holistic scoring (kept for comparison)
 results/
   RESULTS.md                   full write-up and final evaluation
   chart_type_log.md            running record of chart types (no repeats)
-  scores.csv, package_summary.csv, trend_by_half.csv, code_metrics.csv,
-  sensitivity_intl_gross.csv
+  scoring_v2_checklist/        scores, item scores, rubric, sensitivity, bias audit, packages
+  scoring_v1_holistic/         superseded v1 scores (ended in a tie)
+  code_metrics.csv, sensitivity_intl_gross.csv
 run_all.py                     end-to-end reproduction
 pyproject.toml, uv.lock        uv environment (exact versions)
 requirements.txt               pip-compatible export of uv.lock
@@ -61,17 +64,19 @@ requirements.txt               pip-compatible export of uv.lock
 
 ## Rounds
 
-| # | Package | Chart | Score |
-|---|---|---|---|
-| 1 | Matplotlib | Risk-return bubble map | 7.65 |
-| 2 | Plotly Express | Small-multiple log-log scatter ("illusion zone") | 7.95 |
-| 3 | Seaborn | Ridgeline density + stat table | 6.90 |
-| 4 | Altair | Annotated heatmap (genre × IMDb band) | 8.30 |
-| 5 | Plotnine | Highlighted small-multiple logistic curves | 7.45 |
-| 6 | Plotnine | Cumulative profit "whale" curves | 7.80 |
-| 7 | Altair | Robustness slopegraph | 7.65 |
-| 8 | Seaborn | Parallel-coordinates genre profiles | 7.65 |
-| 9 | Plotly Express | Capital treemap | 7.80 |
-| 10 | Matplotlib | Small-multiple waterfalls (gross → profit) | **8.30 (winner)** |
+| # | Package | Chart | Score (v2) | Rank | Win probability |
+|---|---|---|---|---|---|
+| 1 | Matplotlib | Risk-return bubble map | 7.50 | 3 | 20% |
+| 2 | Plotly Express | Small-multiple log-log scatter ("illusion zone") | 7.48 | 4 | 15% |
+| 3 | Seaborn | Ridgeline density + stat table | 6.09 | 9 | 0% |
+| 4 | Altair | Annotated heatmap (genre × IMDb band) | **7.56** | **1 (winner)** | **23%** |
+| 5 | Plotnine | Highlighted small-multiple logistic curves | 7.53 | 2 | 19% |
+| 6 | Plotnine | Cumulative profit "whale" curves | 7.32 | 5 | 8% |
+| 7 | Altair | Robustness slopegraph | 7.30 | 6 | 7% |
+| 8 | Seaborn | Parallel-coordinates genre profiles | 5.85 | 10 | 0% |
+| 9 | Plotly Express | Capital treemap | 6.89 | 8 | 1% |
+| 10 | Matplotlib | Small-multiple waterfalls (gross → profit) | 7.29 | 7 | 7% |
+
+Scores come from a 17-item checklist with written anchors and an objective code-length score. Win probability is the share of 20,000 simulated scorings, with weights and item scores perturbed, in which the round finishes first. The first, holistic scoring ended in an R4/R10 tie and showed a mild recency bias. Section 4 of [`results/RESULTS.md`](results/RESULTS.md) explains the revision and its limits.
 
 Static PNGs are rendered at 2× scale. Plotly uses `kaleido`, which needs a local Chrome or Chromium install. Altair uses `vl-convert-python`, which needs no browser. Charts use Segoe UI and fall back to Arial, then DejaVu Sans, so rendered text may differ slightly on other operating systems.

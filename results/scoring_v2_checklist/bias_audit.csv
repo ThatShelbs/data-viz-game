@@ -1,0 +1,6 @@
+check,value
+"Spearman(round number, v1 score)",0.259
+"Spearman(round number, v2 score)",-0.527
+"Mean v2 score, rounds 1-5",7.235
+"Mean v2 score, rounds 6-10",6.929
+"Spearman(v1 rank, v2 rank)",0.115
