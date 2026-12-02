@@ -1,0 +1,22 @@
+scenario,genre,n_films,median_roi,portfolio_roi,hit_rate,rank_median_roi,share_intl_missing
+A_all_films,Action,266,-0.4602,-0.2724,0.2105,4,0.1504
+A_all_films,Adventure,192,-0.3487,-0.0498,0.349,2,0.0938
+A_all_films,Comedy,500,-0.4948,-0.2803,0.252,5,0.306
+A_all_films,Drama,575,-0.6244,-0.3993,0.207,7,0.327
+A_all_films,Horror,131,-0.2385,-0.1456,0.3817,1,0.229
+A_all_films,Romantic Comedy,120,-0.3992,-0.1057,0.2917,3,0.2417
+A_all_films,Thriller/Suspense,184,-0.5516,-0.314,0.1793,6,0.2609
+B_intl_reported,Action,226,-0.3707,-0.22,0.2434,5,0.1504
+B_intl_reported,Adventure,174,-0.2529,-0.0157,0.3793,3,0.0938
+B_intl_reported,Comedy,347,-0.3292,-0.1794,0.3372,4,0.306
+B_intl_reported,Drama,387,-0.4094,-0.271,0.2946,6,0.327
+B_intl_reported,Horror,101,-0.0399,-0.0199,0.4653,1,0.229
+B_intl_reported,Romantic Comedy,91,-0.1967,-0.0164,0.3736,2,0.2417
+B_intl_reported,Thriller/Suspense,136,-0.4512,-0.1802,0.2426,7,0.2609
+C_2004_2009,Action,109,-0.4821,-0.2021,0.2202,4,0.1504
+C_2004_2009,Adventure,94,-0.3958,-0.1244,0.3085,3,0.0938
+C_2004_2009,Comedy,221,-0.4955,-0.2581,0.2489,5,0.306
+C_2004_2009,Drama,239,-0.5789,-0.3416,0.2134,7,0.327
+C_2004_2009,Horror,67,-0.0399,-0.0708,0.4627,1,0.229
+C_2004_2009,Romantic Comedy,48,-0.2891,-0.1335,0.2917,2,0.2417
+C_2004_2009,Thriller/Suspense,91,-0.5246,-0.3357,0.2308,6,0.2609

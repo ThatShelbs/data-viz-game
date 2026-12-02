@@ -1,0 +1,11 @@
+round,package,script,total_lines,code_lines,characters
+1,matplotlib,rounds/round_01_matplotlib/round_01_matplotlib.py,60,48,3221
+2,plotly express,rounds/round_02_plotly_express/round_02_plotly_express.py,72,60,4556
+3,seaborn,rounds/round_03_seaborn/round_03_seaborn.py,69,57,3488
+4,altair,rounds/round_04_altair/round_04_altair.py,55,49,3365
+5,plotnine,rounds/round_05_plotnine/round_05_plotnine.py,69,62,4086
+6,plotnine,rounds/round_06_plotnine/round_06_plotnine.py,69,65,4282
+7,altair,rounds/round_07_altair/round_07_altair.py,78,68,4756
+8,seaborn,rounds/round_08_seaborn/round_08_seaborn.py,75,65,4372
+9,plotly express,rounds/round_09_plotly_express/round_09_plotly_express.py,56,52,3605
+10,matplotlib,rounds/round_10_matplotlib/round_10_matplotlib.py,66,61,3800
