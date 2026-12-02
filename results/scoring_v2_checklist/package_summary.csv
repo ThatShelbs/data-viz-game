@@ -1,0 +1,6 @@
+package,rounds,avg_weighted,best_rank,avg_code_lines
+altair,2,7.432,1,58.5
+plotnine,2,7.424,2,63.5
+matplotlib,2,7.396,3,54.5
+plotly express,2,7.185,4,56.0
+seaborn,2,5.972,9,61.0

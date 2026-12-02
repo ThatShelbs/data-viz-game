@@ -4,8 +4,8 @@ Final evaluation: applies the competition rubric to all 10 rounds.
 The 1-10 criterion scores are reviewer judgements (rationale in results/RESULTS.md);
 this script only makes the weighting, ranking and package comparison reproducible.
 
-Output: results/scores.csv, results/package_summary.csv
-Run:    uv run python analysis/score_rounds.py   (after analysis/code_metrics.py)
+Output: results/scoring_v1_holistic/*.csv  (SUPERSEDED by score_rounds_v2.py)
+Run:    uv run python analysis/score_rounds_v1.py   (after analysis/code_metrics.py)
 """
 from pathlib import Path
 
@@ -39,18 +39,18 @@ s = s.sort_values(["weighted", "business", "clarity", "creativity"], ascending=F
 s["rank"] = range(1, len(s) + 1)
 s = s[["rank", "round", "package", "chart_type", *WEIGHTS, "weighted", "code_lines",
        "characters", "score_per_10_lines"]]
-s.to_csv(ROOT / "results" / "scores.csv", index=False)
+s.to_csv(ROOT / "results" / "scoring_v1_holistic" / "scores.csv", index=False)
 
 pkg = (s.groupby("package").agg(rounds=("round", lambda r: ", ".join(map(str, sorted(r)))),
                                 avg_weighted=("weighted", "mean"),
                                 avg_code_lines=("code_lines", "mean"),
                                 **{f"avg_{k}": (k, "mean") for k in WEIGHTS})
          .sort_values("avg_weighted", ascending=False).round(2))
-pkg.to_csv(ROOT / "results" / "package_summary.csv")
+pkg.to_csv(ROOT / "results" / "scoring_v1_holistic" / "package_summary.csv")
 
 halves = s.assign(half=lambda d: d["round"].map(lambda r: "Rounds 1-5" if r <= 5 else "Rounds 6-10"))
 trend = halves.groupby("half")[[*WEIGHTS, "weighted", "code_lines"]].mean().round(2)
-trend.to_csv(ROOT / "results" / "trend_by_half.csv")
+trend.to_csv(ROOT / "results" / "scoring_v1_holistic" / "trend_by_half.csv")
 
 print(s.to_string(index=False), "\n")
 print(pkg.to_string(), "\n")

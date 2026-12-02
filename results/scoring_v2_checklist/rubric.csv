@@ -1,0 +1,18 @@
+item,criterion,question,2,1,0
+B1,business,"Covers the brief's three dimensions (return, risk, reception)",all three,one or two,tangential
+B2,business,Separates gross revenue-to-budget ratio from actual profit,central and explicit,mentioned,absent
+B3,business,Points to a concrete production or capital decision,a specific decision (what / how much to fund),general direction,none
+B4,business,Headline finding is quantified in title or subtitle,specific number,qualitative,none
+B5,business,"Shows analytical rigor (sample size, uncertainty, robustness)",explicit on the chart,partial,none
+C1,clarity,Readable by an executive without statistical training,yes,needs some explanation,needs statistical literacy
+C2,clarity,Direct labelling; no legend lookup needed,fully direct,partly,legend-dependent
+C3,clarity,Key comparison uses an accurate encoding (Cleveland-McGill),position / length,colour or area with printed values,area / density only
+C4,clarity,"Free of overlap, occlusion and clutter",clean,minor issues,major issues
+C5,clarity,Title states the takeaway,assertive headline,descriptive,none
+K1,craft,"Consistent house style (Viridis, typography, genre colours)",consistent,partly,inconsistent
+K2,craft,"No rendering defects (clipping, artefacts, unreadable text)",none,minor,visible defects
+K3,craft,"Minimal non-data ink (grid, axes, borders)",minimal,some excess,heavy
+K4,craft,Annotations placed precisely and add meaning,precise and useful,adequate,missing or misplaced
+R1,creativity,Rarity of chart form for a business audience,bespoke construction,editorial / analyst form,standard business chart
+R2,creativity,Novel analytical framing (new metric or lens),new lens,some novelty,conventional
+R3,creativity,Reveals a non-obvious pattern,surprising,somewhat,expected
