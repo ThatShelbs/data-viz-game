@@ -55,21 +55,22 @@ gs = GridSpec(2, 5, figure=fig, height_ratios=[1.55, 1], hspace=0.62, wspace=0.1
 # --- Hero: overall weighted score -------------------------------------------------------
 ax = fig.add_subplot(gs[0, :])
 y = s["weighted"].to_numpy()
-style(ax, 5.5, 8.15, [5.5, 6.0, 6.5, 7.0, 7.5, 8.0])
+style(ax, 5.5, 8.4, [5.5, 6.0, 6.5, 7.0, 7.5, 8.0])
 plot_series(ax, y, 70)
 ax.set_xticks(rounds, [f"R{r}\n{pkg(r)}" for r in rounds], fontsize=10, color=INK)
 ax.tick_params(axis="x", pad=6)
 for r in rounds:                                       # labels: winner bold, podium plain
     if r in (win, second, third):
         is_win = r == win
-        ax.text(r, s.loc[r, "weighted"] + (0.17 if is_win else 0.11), f"{s.loc[r, 'weighted']:.2f}",
-                ha="center", va="bottom", fontsize=14 if is_win else 10.5,
+        ax.text(r, s.loc[r, "weighted"] + (0.12 if is_win else 0.11), f"{s.loc[r, 'weighted']:.2f}",
+                ha="center", va="bottom", fontsize=15 if is_win else 10.5,
                 fontweight="bold" if is_win else "normal", color=INK if is_win else MUTED)
-ax.annotate(f"WINNER  ·  {pkg(win)} annotated heatmap\nfirst in {w.p_win:.0%} of 20,000 "
-            "simulated re-scorings", xy=(win, w.weighted), xytext=(win + 1.15, 8.0),
-            fontsize=10.5, color=ACCENT, fontweight="bold", va="center", ha="left",
-            arrowprops=dict(arrowstyle="-", color=ACCENT, lw=1.2,
-                            connectionstyle="arc3", shrinkA=6, shrinkB=9))
+# Winner callout stacked straight above its value: no leader line to cross other labels.
+ax.text(win, w.weighted + 0.62, "WINNER", ha="center", va="bottom", fontsize=11,
+        fontweight="bold", color=ACCENT)
+ax.text(win, w.weighted + 0.34, f"{pkg(win)} annotated heatmap\nfirst in {w.p_win:.0%} of "
+        "20,000 re-scorings", ha="center", va="bottom", fontsize=9.5, color=ACCENT,
+        linespacing=1.35)
 low = int(s["weighted"].idxmin())
 ax.text(low, s.loc[low, "weighted"] - 0.12, f"{s.loc[low, 'weighted']:.2f}", ha="center",
         va="top", fontsize=10.5, color=MUTED)
