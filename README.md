@@ -77,7 +77,7 @@ requirements.txt               pip-compatible export of uv.lock
 | 9 | Plotly Express | Capital treemap | 6.89 | 8 | 1% |
 | 10 | Matplotlib | Small-multiple waterfalls (gross → profit) | 7.29 | 7 | 7% |
 
-Round 11 ([`rounds/round_11_summary/summary.png`](rounds/round_11_summary/summary.png)) is not a competing round: it summarises the result with a line chart of the overall score and one per criterion, with the winner highlighted throughout.
+Round 11 is not a competing round: it summarises the result in two charts, with the winner highlighted in each. [`summary.png`](rounds/round_11_summary/summary.png) is a line chart of the overall score and one per criterion; [`package_scores.png`](rounds/round_11_summary/package_scores.png) is a bar chart of each package's overall score.
 
 Scores come from a 17-item checklist with written anchors and an objective code-length score. Win probability is the share of 20,000 simulated scorings, with weights and item scores perturbed, in which the round finishes first. The first, holistic scoring ended in an R4/R10 tie and showed a mild recency bias. Section 4 of [`results/RESULTS.md`](results/RESULTS.md) explains the revision and its limits.
 
