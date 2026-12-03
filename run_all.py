@@ -5,6 +5,7 @@ Reproduce the whole project from the raw data:
   3. all 10 rounds, in order          (rounds/round_XX_*/round_XX_*.py)
   4. code metrics and final scoring   (analysis/code_metrics.py, score_rounds_v1.py [superseded],
                                        score_rounds_v2.py [official])
+  5. the Round 11 summary chart        (rounds/round_11_summary/summary.py, reads the v2 scores)
 
 Run:  uv run python run_all.py
 """
@@ -16,7 +17,8 @@ ROOT = Path(__file__).resolve().parent
 steps = [ROOT / "src" / "prepare_data.py", ROOT / "analysis" / "sensitivity_intl_gross.py",
          *sorted((ROOT / "rounds").glob("round_*/round_*.py")),
          ROOT / "analysis" / "code_metrics.py", ROOT / "analysis" / "score_rounds_v1.py",
-         ROOT / "analysis" / "score_rounds_v2.py"]
+         ROOT / "analysis" / "score_rounds_v2.py",
+         ROOT / "rounds" / "round_11_summary" / "summary.py"]
 for step in steps:
     print(f"-> {step.relative_to(ROOT)}", flush=True)
     subprocess.run([sys.executable, str(step)], check=True, cwd=ROOT,
